@@ -9,7 +9,7 @@
     <OutputType>WinExe</OutputType>
     <StartupObject>Inspection_System.My.MyApplication</StartupObject>
     <RootNamespace>Inspection_System</RootNamespace>
-    <AssemblyName>Inspection System</AssemblyName>
+    <AssemblyName>Inspection System_A8</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsForms</MyType>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
@@ -45,7 +45,7 @@
     <DefineDebug>true</DefineDebug>
     <DefineTrace>true</DefineTrace>
     <OutputPath>bin\Debug\</OutputPath>
-    <DocumentationFile>Inspection System.xml</DocumentationFile>
+    <DocumentationFile>Inspection System_A8.xml</DocumentationFile>
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
     <Prefer32Bit>true</Prefer32Bit>
   </PropertyGroup>
@@ -55,7 +55,7 @@
     <DefineTrace>true</DefineTrace>
     <Optimize>false</Optimize>
     <OutputPath>bin\Release\</OutputPath>
-    <DocumentationFile>Inspection System.xml</DocumentationFile>
+    <DocumentationFile>Inspection System_A8.xml</DocumentationFile>
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
     <Prefer32Bit>true</Prefer32Bit>
   </PropertyGroup>
@@ -73,13 +73,14 @@
     </Reference>
     <Reference Include="EtherComN, Version=0.3.5.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\Windows\SysWOW64\EtherComN.dll</HintPath>
+      <HintPath>..\810 DLL\EtherComN.dll</HintPath>
     </Reference>
     <Reference Include="Interop.COMCTRLEXLib, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <EmbedInteropTypes>True</EmbedInteropTypes>
       <!--<HintPath>obj\Debug\Interop.COMCTRLEXLib.dll</HintPath>  Ver0.05 YSH DEL : obj 는 .gitignore 대상이라 git 에 없음-->
-      <HintPath>..\810 DLL\Interop.COMCTRLEXLib.dll</HintPath>  <!--Ver0.05 YSH ADD : 저장소 810 DLL (원본 obj\Debug 의 1.3.0.0 그대로)-->
+      <HintPath>..\810 DLL\Interop.COMCTRLEXLib.dll</HintPath>
+      <!--Ver0.05 YSH ADD : 저장소 810 DLL (원본 obj\Debug 의 1.3.0.0 그대로)-->
     </Reference>
     <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.1.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
@@ -141,7 +142,7 @@
     </Reference>
     <Reference Include="ToY_StopWatch, Version=1.0.3251.30071, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\ToY_StopWatch\cntStopWatch\bin\Release\ToY_StopWatch.dll</HintPath>
+      <HintPath>..\810 DLL\ToY_StopWatch.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>

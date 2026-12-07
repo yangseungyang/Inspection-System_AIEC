@@ -9,16 +9,11 @@
 '             - 사용 / 미사용 : EquipmentSetting.mdb > tblEquipmentSetting > RouterLink ("Yes" / "No")
 '                               첫 글자가 Y 가 아니거나, 컬럼이 없거나, 읽기 오류면 미사용 (원본 프로그램과 같은 동작)
 '                               처음 한 번만 읽고, 결과는 메시지 없이 로그로만 남긴다
-'             - 공통 규약 : .claude\projects\Barcode_Router 공통\Barcode_Router 연동 공통 규약.md (Rev 0) 3항
 '             - 미사용이면 아무것도 하지 않는다 → 라우터 없이 실제 바코드리더(COM1)로 써도 리더 쪽으로 END 를 보내지 않음
 '             - 기존 cls101_ComRS232C.FuncSendCmd 는 WriteLine(LF 종단) 이라 Router(CR 종단)와 맞지 않으므로
 '               SerialPort 에 직접 "END" + CR 을 쓴다
 '             - END 를 보내기 전에 AllowSetForegroundWindow 로 Router 가 다시 맨 앞으로 올 수 있게 권한을 넘긴다
 '             - 로그는 frm001_Main.SysLogWrite 와 같은 방식(cls013_TextFile_Operation)으로 시스템 로그에 직접 쓴다
-'Issue      : 2026/10/27  Ver0.05    YSH       New Release
-'             근거 : FAM3 증산 대응_CPU검사장치 ADD-ON.md Rev 2  6-4, 6-9, 7-3, 7-4 / CPU검사장치_Router대응_분석_v1.1.xlsx 6_대응계획 No 2
-'             2026/10/28  Ver0.05    YSH       사용 / 미사용 모드 (RouterLink 컬럼) 추가, 로그를 클래스 안에서 처리
-'             근거 : FAM3 증산 대응_CPU검사장치 ADD-ON.md Rev 7  11-3, 11-7 (P2)
 '================================================================================================================================
 Imports System.Runtime.InteropServices
 
@@ -37,8 +32,6 @@ Public Class clsRouterLink
     Public Shared Function IsEnabled(Optional ByVal logPath As String = "") As Boolean
         '==========================================================================================
         'Function : 라우터 사용 여부 (EquipmentSetting.mdb > tblEquipmentSetting > RouterLink)
-        'Return   : 값의 첫 글자가 "Y" 이면 True. 컬럼 없음 / 읽기 오류 / 그 밖의 값이면 False (미사용)
-        'Remarks  : 공통 규약 3-2, 3-4 - 처음 한 번만 읽고 기억한다. 메시지 없이 결과를 로그로만 남긴다
         '==========================================================================================
         If mChecked Then Return mEnabled
 
@@ -81,7 +74,7 @@ Public Class clsRouterLink
 
     Public Shared Sub SendEnd(ByVal port As System.IO.Ports.SerialPort, ByVal logPath As String)
         '==========================================================================================
-        'Function : 검사 종료 신호 "END + CR" 을 Router 로 회신 (md 6-9, 11-3)
+        'Function : 검사 종료 신호 "END + CR" 을 Router 로 회신
         'Data     : port = 바코드 수신에 쓰는 SerialPort (frm001_Main.SerialPort1)
         '           logPath = 시스템 로그 파일 (frm001_Main.mSystemLog)
         'Remarks  : RouterLink 미사용이면 아무것도 하지 않는다. 이 Sub 는 예외를 밖으로 내보내지 않는다
